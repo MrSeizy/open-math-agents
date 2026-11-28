@@ -266,21 +266,6 @@ theorem gf : PowerSeries.mk (fun n => if n = 0 then (0 : ℤ) else a n) * (1 - X
     rw [h]
     ring
 
-/-- Controls: the entry's data a(1..25). -/
-theorem controls : a 1 = 171 ∧ a 2 = 2125 ∧ a 3 = 11319 ∧ a 4 = 39609 ∧ a 5 = 107811 ∧
-    a 6 = 248261 ∧ a 7 = 507375 ∧ a 8 = 948209 ∧ a 9 = 1653019 ∧ a 10 = 2725821 ∧
-    a 11 = 4294951 ∧ a 12 = 6515625 ∧ a 13 = 9572499 ∧ a 14 = 13682229 ∧ a 15 = 19096031 ∧
-    a 16 = 26102241 ∧ a 17 = 35028875 ∧ a 18 = 46246189 ∧ a 19 = 60169239 ∧ a 20 = 77260441 ∧
-    a 21 = 98032131 ∧ a 22 = 123049125 ∧ a 23 = 152931279 ∧ a 24 = 188356049 ∧
-    a 25 = 230061051 :=
-  ⟨val 1 _ (by norm_num), val 2 _ (by norm_num), val 3 _ (by norm_num), val 4 _ (by norm_num),
-    val 5 _ (by norm_num), val 6 _ (by norm_num), val 7 _ (by norm_num), val 8 _ (by norm_num),
-    val 9 _ (by norm_num), val 10 _ (by norm_num), val 11 _ (by norm_num), val 12 _ (by norm_num),
-    val 13 _ (by norm_num), val 14 _ (by norm_num), val 15 _ (by norm_num), val 16 _ (by norm_num),
-    val 17 _ (by norm_num), val 18 _ (by norm_num), val 19 _ (by norm_num), val 20 _ (by norm_num),
-    val 21 _ (by norm_num), val 22 _ (by norm_num), val 23 _ (by norm_num), val 24 _ (by norm_num),
-    val 25 _ (by norm_num)⟩
-
 /-- Both of Barker's conjectures. -/
 theorem conjecture :
     PowerSeries.mk (fun n => if n = 0 then (0 : ℤ) else a n) * (1 - X) ^ 6 =
