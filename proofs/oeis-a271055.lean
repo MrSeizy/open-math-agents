@@ -299,25 +299,6 @@ lemma cnt_eq (n : ℕ) (hn : 4 ≤ n) :
   ring
 
 
-lemma cntn0 (n : ℕ) (h1 : 4 ≤ n) (h2 : n % 2 = 0) :
-    (cnt n : ℚ) = 0 * (2 * (n : ℚ) + 1) ^ 2 + (5 : ℚ) := by
-  have hk : 2 + (n - 2) % 2 = 2 := by omega
-  have hb : bgOf n = false := by unfold bgOf; rw [hk]; rfl
-  have hd : ∑ i ∈ Finset.range (2 * W + 1), ∑ j ∈ Finset.range (2 * W + 1),
-      dl n ((i : ℤ) - W) ((j : ℤ) - W) = 5 := by
-    unfold dl
-    rw [state_eq n, hb]
-    unfold sim stageOf
-    rw [if_neg (by omega), hk]
-    decide +kernel
-  have h := cnt_eq n h1
-  rw [hb, hd, if_neg (by decide)] at h
-  have hc : (cnt n : ℚ) = ((cnt n : ℤ) : ℚ) := by norm_cast
-  rw [hc, h]
-  push_cast
-  ring
-
-
 lemma cntn1 (n : ℕ) (h1 : 4 ≤ n) (h2 : n % 2 = 1) :
     (cnt n : ℚ) = 1 * (2 * (n : ℚ) + 1) ^ 2 + (-13 : ℚ) := by
   have hk : 2 + (n - 2) % 2 = 3 := by omega
@@ -368,47 +349,6 @@ lemma v6 : a 6 = 16116 := by
   have h := cfn0 6 (by norm_num) (by norm_num)
   have h' : (a 6 : ℚ) = 16116 := by rw [h]; norm_num
   exact_mod_cast h'
-lemma v7 : a 7 = 65012 := by
-  have h := cfn0 7 (by norm_num) (by norm_num)
-  have h' : (a 7 : ℚ) = 65012 := by rw [h]; norm_num
-  exact_mod_cast h'
-lemma v8 : a 8 = 261108 := by
-  have h := cfn0 8 (by norm_num) (by norm_num)
-  have h' : (a 8 : ℚ) = 261108 := by rw [h]; norm_num
-  exact_mod_cast h'
-lemma v9 : a 9 = 1046516 := by
-  have h := cfn0 9 (by norm_num) (by norm_num)
-  have h' : (a 9 : ℚ) = 1046516 := by rw [h]; norm_num
-  exact_mod_cast h'
-lemma v10 : a 10 = 4190196 := by
-  have h := cfn0 10 (by norm_num) (by norm_num)
-  have h' : (a 10 : ℚ) = 4190196 := by rw [h]; norm_num
-  exact_mod_cast h'
-lemma v11 : a 11 = 16769012 := by
-  have h := cfn0 11 (by norm_num) (by norm_num)
-  have h' : (a 11 : ℚ) = 16769012 := by rw [h]; norm_num
-  exact_mod_cast h'
-lemma v12 : a 12 = 67092468 := by
-  have h := cfn0 12 (by norm_num) (by norm_num)
-  have h' : (a 12 : ℚ) = 67092468 := by rw [h]; norm_num
-  exact_mod_cast h'
-lemma v13 : a 13 = 268402676 := by
-  have h := cfn0 13 (by norm_num) (by norm_num)
-  have h' : (a 13 : ℚ) = 268402676 := by rw [h]; norm_num
-  exact_mod_cast h'
-lemma v14 : a 14 = 1073676276 := by
-  have h := cfn0 14 (by norm_num) (by norm_num)
-  have h' : (a 14 : ℚ) = 1073676276 := by rw [h]; norm_num
-  exact_mod_cast h'
-lemma v15 : a 15 = 4294836212 := by
-  have h := cfn0 15 (by norm_num) (by norm_num)
-  have h' : (a 15 : ℚ) = 4294836212 := by rw [h]; norm_num
-  exact_mod_cast h'
-lemma v16 : a 16 = 17179607028 := by
-  have h := cfn0 16 (by norm_num) (by norm_num)
-  have h' : (a 16 : ℚ) = 17179607028 := by rw [h]; norm_num
-  exact_mod_cast h'
-
 /-- a(n) = 4*4^n - 4*2^n - 12, n>1 -/
 theorem closed0 (n : ℕ) (hn : 2 ≤ n) : (a n : ℚ) = ((((4 : ℚ) * ((4 : ℚ) ^ n)) - ((4 : ℚ) * ((2 : ℚ) ^ n))) - (12 : ℚ)) := by
   rcases Nat.lt_or_ge n 3 with hlt | hge
@@ -475,15 +415,6 @@ theorem gf2 : PowerSeries.mk (fun n => (a n : ℚ)) = ((1 - 2*X + 15*X ^ 2 + 22*
       have hr := gfrec2 n hn
       linear_combination ((1 : ℚ)) * hr
   rw [← key, mul_assoc, PowerSeries.mul_inv_cancel _ hden, mul_one]
-
-
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (∀ n : ℕ, 2 ≤ n → (a n : ℚ) = ((((4 : ℚ) * ((4 : ℚ) ^ n)) - ((4 : ℚ) * ((2 : ℚ) ^ n))) - (12 : ℚ))) ∧
-    (∀ n : ℕ, 5 ≤ n → (a n : ℤ) = ((((7 : ℤ) * (a (n - 1) : ℤ)) - ((14 : ℤ) * (a (n - 2) : ℤ))) + ((8 : ℤ) * (a (n - 3) : ℤ)))) ∧
-    (PowerSeries.mk (fun n => (a n : ℚ)) = ((1 - 2*X + 15*X ^ 2 + 22*X ^ 3 - 72*X ^ 4)) * (((1 - X)*(1 - 2*X)*(1 - 4*X)))⁻¹) :=
-  ⟨closed0, recurrence1, gf2⟩
 
 
 /-! ## The statement's definitions and the bridge -/
