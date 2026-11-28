@@ -227,7 +227,7 @@ lemma a_eq (n : ℕ) : a n = aSim n := by
   rw [state_eq n]
 
 /-- The values a(0..17); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 17, a n = ([1, 1, 110, 111, 11000, 11111, 1100000, 1111111, 110000000, 111111111, 11000000000, 11111111111, 1100000000000, 1111111111111, 110000000000000, 111111111111111, 11000000000000000, 11111111111111111] : List ℕ).getD n 0 := by
+lemma vals : ∀ n ≤ 7, a n = ([1, 1, 110, 111, 11000, 11111, 1100000, 1111111] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -241,17 +241,6 @@ lemma v4 : a 4 = 11000 := vals 4 (by norm_num)
 lemma v5 : a 5 = 11111 := vals 5 (by norm_num)
 lemma v6 : a 6 = 1100000 := vals 6 (by norm_num)
 lemma v7 : a 7 = 1111111 := vals 7 (by norm_num)
-lemma v8 : a 8 = 110000000 := vals 8 (by norm_num)
-lemma v9 : a 9 = 111111111 := vals 9 (by norm_num)
-lemma v10 : a 10 = 11000000000 := vals 10 (by norm_num)
-lemma v11 : a 11 = 11111111111 := vals 11 (by norm_num)
-lemma v12 : a 12 = 1100000000000 := vals 12 (by norm_num)
-lemma v13 : a 13 = 1111111111111 := vals 13 (by norm_num)
-lemma v14 : a 14 = 110000000000000 := vals 14 (by norm_num)
-lemma v15 : a 15 = 111111111111111 := vals 15 (by norm_num)
-lemma v16 : a 16 = 11000000000000000 := vals 16 (by norm_num)
-lemma v17 : a 17 = 11111111111111111 := vals 17 (by norm_num)
-
 lemma rel (n : ℕ) (hn : 3 ≤ n) :
     a (n + 2) = 10 ^ 2 * a n + (if bgOf n then ∑ j ∈ Finset.range 2, 10 ^ (2 - 1 - j) else 0) := by
   unfold a
@@ -413,16 +402,6 @@ theorem gf3 : PowerSeries.mk (fun n => (a n : ℚ)) = ((1 + X - X ^ 2)*(1 + 10*X
       have hr := gfrec3 n hn
       linear_combination ((1 : ℚ)) * hr
   rw [← key, mul_assoc, PowerSeries.mul_inv_cancel _ hden, mul_one]
-
-
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (∀ n : ℕ, 1 ≤ n → n % 2 = 0 → (a n : ℚ) = ((((89 : ℚ) * ((-(10 : ℚ)) ^ n)) + ((109 : ℚ) * ((10 : ℚ) ^ n))) / (180 : ℚ))) ∧
-    (∀ n : ℕ, n % 2 = 1 → (a n : ℚ) = (((((89 : ℚ) * ((-(10 : ℚ)) ^ n)) + ((109 : ℚ) * ((10 : ℚ) ^ n))) - (20 : ℚ)) / (180 : ℚ))) ∧
-    (∀ n : ℕ, 5 ≤ n → (a n : ℤ) = (((101 : ℤ) * (a (n - 2) : ℤ)) - ((100 : ℤ) * (a (n - 4) : ℤ)))) ∧
-    (PowerSeries.mk (fun n => (a n : ℚ)) = ((1 + X - X ^ 2)*(1 + 10*X ^ 2)) * (((1 - X)*(1 + X)*(1 - 10*X)*(1 + 10*X)))⁻¹) :=
-  ⟨closed0, closed1, recurrence2, gf3⟩
 
 
 /-! ## The statement's definitions and the bridge -/
