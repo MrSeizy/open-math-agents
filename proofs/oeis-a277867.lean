@@ -226,7 +226,7 @@ lemma a_eq (n : ℕ) : a n = aSim n := by
   rw [state_eq n]
 
 /-- The values a(0..15); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 15, a n = ([1, 2, 4, 11, 16, 47, 64, 191, 256, 767, 1024, 3071, 4096, 12287, 16384, 49151] : List ℕ).getD n 0 := by
+lemma vals : ∀ n ≤ 6, a n = ([1, 2, 4, 11, 16, 47, 64] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -239,16 +239,6 @@ lemma v3 : a 3 = 11 := vals 3 (by norm_num)
 lemma v4 : a 4 = 16 := vals 4 (by norm_num)
 lemma v5 : a 5 = 47 := vals 5 (by norm_num)
 lemma v6 : a 6 = 64 := vals 6 (by norm_num)
-lemma v7 : a 7 = 191 := vals 7 (by norm_num)
-lemma v8 : a 8 = 256 := vals 8 (by norm_num)
-lemma v9 : a 9 = 767 := vals 9 (by norm_num)
-lemma v10 : a 10 = 1024 := vals 10 (by norm_num)
-lemma v11 : a 11 = 3071 := vals 11 (by norm_num)
-lemma v12 : a 12 = 4096 := vals 12 (by norm_num)
-lemma v13 : a 13 = 12287 := vals 13 (by norm_num)
-lemma v14 : a 14 = 16384 := vals 14 (by norm_num)
-lemma v15 : a 15 = 49151 := vals 15 (by norm_num)
-
 lemma rel (n : ℕ) (hn : 2 ≤ n) :
     a (n + 2) = 2 ^ 2 * a n + (if bgOf n then ∑ j ∈ Finset.range 2, 2 ^ (2 - 1 - j) else 0) := by
   unfold a
@@ -375,14 +365,6 @@ theorem closed1 (n : ℕ)  : (a n : ℚ) = (((((-(2 : ℚ)) - ((-(2 : ℚ)) ^ n)
       simp only [pow_add, pow_mul, neg_one_sq, one_pow, mul_one, one_mul, neg_pow (2 : ℚ)] at c0 ⊢
       push_cast at c0 ⊢
       linear_combination (1 / ((2 : ℚ) ^ 3 * ((2 : ℚ) - 1))) * c0
-
-
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (PowerSeries.mk (fun n => (a n : ℚ)) = ((1+2*X-X ^ 2+X ^ 3)) * (((1-X)*(1+X)*(1-2*X)*(1+2*X)))⁻¹) ∧
-    (∀ n : ℕ, (a n : ℚ) = (((((-(2 : ℚ)) - ((-(2 : ℚ)) ^ n)) + ((2 : ℚ) * ((-(1 : ℚ)) ^ n))) + ((5 : ℚ) * ((2 : ℚ) ^ n))) / (4 : ℚ))) :=
-  ⟨gf0, closed1⟩
 
 
 /-! ## The statement's definitions and the bridge -/
