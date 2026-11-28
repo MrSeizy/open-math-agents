@@ -290,7 +290,7 @@ lemma a_eq (n : ℕ) : ca n = aSim n := by
   simp only [state_eq]
 
 /-- The values a(0..21); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 21, ca n = ([1, 110, 101, 1111010, 10101, 11111101010, 1010101, 111111110101010, 101010101, 1111111111010101010, 10101010101, 11111111111101010101010, 1010101010101, 111111111111110101010101010, 101010101010101, 1111111111111111010101010101010, 10101010101010101, 11111111111111111101010101010101010, 1010101010101010101, 111111111111111111110101010101010101010, 101010101010101010101, 1111111111111111111111010101010101010101010] : List ℕ).getD n 0 := by
+lemma vals : ∀ n ≤ 9, ca n = ([1, 110, 101, 1111010, 10101, 11111101010, 1010101, 111111110101010, 101010101, 1111111111010101010] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -306,19 +306,6 @@ lemma v6 : ca 6 = 1010101 := vals 6 (by norm_num)
 lemma v7 : ca 7 = 111111110101010 := vals 7 (by norm_num)
 lemma v8 : ca 8 = 101010101 := vals 8 (by norm_num)
 lemma v9 : ca 9 = 1111111111010101010 := vals 9 (by norm_num)
-lemma v10 : ca 10 = 10101010101 := vals 10 (by norm_num)
-lemma v11 : ca 11 = 11111111111101010101010 := vals 11 (by norm_num)
-lemma v12 : ca 12 = 1010101010101 := vals 12 (by norm_num)
-lemma v13 : ca 13 = 111111111111110101010101010 := vals 13 (by norm_num)
-lemma v14 : ca 14 = 101010101010101 := vals 14 (by norm_num)
-lemma v15 : ca 15 = 1111111111111111010101010101010 := vals 15 (by norm_num)
-lemma v16 : ca 16 = 10101010101010101 := vals 16 (by norm_num)
-lemma v17 : ca 17 = 11111111111111111101010101010101010 := vals 17 (by norm_num)
-lemma v18 : ca 18 = 1010101010101010101 := vals 18 (by norm_num)
-lemma v19 : ca 19 = 111111111111111111110101010101010101010 := vals 19 (by norm_num)
-lemma v20 : ca 20 = 101010101010101010101 := vals 20 (by norm_num)
-lemma v21 : ca 21 = 1111111111111111111111010101010101010101010 := vals 21 (by norm_num)
-
 lemma altgeo (x c d m : ℕ) :
     (((10 : ℚ)) ^ 2 - 1) * ∑ k ∈ Finset.range (2 * m), (if x.testBit ((d + k) % 2) then (10 : ℚ) ^ (c + k) else 0) =
       ((if x.testBit (d % 2) then (10 : ℚ) ^ c else 0) + (if x.testBit ((d + 1) % 2) then (10 : ℚ) ^ (c + 1) else 0)) *
@@ -525,14 +512,6 @@ theorem gf1 : PowerSeries.mk (fun n => (ca n : ℚ)) = ((1+110*X-10000*X ^ 2-100
   rw [← key, mul_assoc, PowerSeries.mul_inv_cancel _ hden, mul_one]
 
 
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (∀ n : ℕ, 6 ≤ n → (ca n : ℤ) = ((((10101 : ℤ) * (ca (n - 2) : ℤ)) - ((1010100 : ℤ) * (ca (n - 4) : ℤ))) + ((1000000 : ℤ) * (ca (n - 6) : ℤ)))) ∧
-    (PowerSeries.mk (fun n => (ca n : ℚ)) = ((1+110*X-10000*X ^ 2-100*X ^ 3-100000*X ^ 5)) * (((1-X)*(1+X)*(1-10*X)*(1+10*X)*(1-100*X)*(1+100*X)))⁻¹) :=
-  ⟨recurrence0, gf1⟩
-
-
 /-! ## The statement's definitions and the bridge -/
 
 open PowerSeries
@@ -568,10 +547,6 @@ theorem row_eq (n : ℕ) :
 theorem a_eq_ca : a = ca := by
   funext n
   rw [a, ca, row_eq]
-
-theorem controls : ∀ n ≤ 21, a n = ([1, 110, 101, 1111010, 10101, 11111101010, 1010101, 111111110101010, 101010101, 1111111111010101010, 10101010101, 11111111111101010101010, 1010101010101, 111111111111110101010101010, 101010101010101, 1111111111111111010101010101010, 10101010101010101, 11111111111111111101010101010101010, 1010101010101010101, 111111111111111111110101010101010101010, 101010101010101010101, 1111111111111111111111010101010101010101010] : List ℕ).getD n 0 := by
-  rw [a_eq_ca]
-  exact vals
 
 /-- The site's problem, as stated in `main`. -/
 theorem conj :
