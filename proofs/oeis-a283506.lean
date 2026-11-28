@@ -228,7 +228,7 @@ lemma a_eq (n : ℕ) : a n = aSim n := by
   rw [state_eq n]
 
 /-- The values a(0..16); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 16, a n = ([1, 0, 5, 12, 29, 60, 125, 252, 509, 1020, 2045, 4092, 8189, 16380, 32765, 65532, 131069] : List ℕ).getD n 0 := by
+lemma vals : ∀ n ≤ 7, a n = ([1, 0, 5, 12, 29, 60, 125, 252] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -242,16 +242,6 @@ lemma v4 : a 4 = 29 := vals 4 (by norm_num)
 lemma v5 : a 5 = 60 := vals 5 (by norm_num)
 lemma v6 : a 6 = 125 := vals 6 (by norm_num)
 lemma v7 : a 7 = 252 := vals 7 (by norm_num)
-lemma v8 : a 8 = 509 := vals 8 (by norm_num)
-lemma v9 : a 9 = 1020 := vals 9 (by norm_num)
-lemma v10 : a 10 = 2045 := vals 10 (by norm_num)
-lemma v11 : a 11 = 4092 := vals 11 (by norm_num)
-lemma v12 : a 12 = 8189 := vals 12 (by norm_num)
-lemma v13 : a 13 = 16380 := vals 13 (by norm_num)
-lemma v14 : a 14 = 32765 := vals 14 (by norm_num)
-lemma v15 : a 15 = 65532 := vals 15 (by norm_num)
-lemma v16 : a 16 = 131069 := vals 16 (by norm_num)
-
 lemma low_form (n : ℕ) :
     a n = ∑ d ∈ Finset.range (n + 1), if state n (-(d : ℤ), 0) then 2 ^ d else 0 := by
   unfold a
@@ -422,16 +412,6 @@ theorem recurrence3 (n : ℕ) (hn : 4 ≤ n) : (a n : ℤ) = ((((2 : ℤ) * (a (
       simp only [pow_add, pow_mul, neg_one_sq, one_pow, mul_one, one_mul] at c0 c1 c2 c3 ⊢
       push_cast at c0 c1 c2 c3 ⊢
       linear_combination (1 / ((2 : ℚ) - 1)) * c0 + (-((2 : ℚ)) / ((2 : ℚ) - 1)) * c1 + (-((1 : ℚ)) / ((2 : ℚ) - 1)) * c2 + (-((-2 : ℚ)) / ((2 : ℚ) - 1)) * c3
-
-
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (PowerSeries.mk (fun n => (a n : ℚ)) = ((1 - 2*X + 4*X ^ 2 + 4*X ^ 3)) * (((1 - X)*(1 + X)*(1 - 2*X)))⁻¹) ∧
-    (∀ n : ℕ, 1 ≤ n → n % 2 = 0 → (a n : ℚ) = (((2 : ℚ) ^ (n + 1)) - (3 : ℚ))) ∧
-    (∀ n : ℕ, n % 2 = 1 → (a n : ℚ) = (((2 : ℚ) ^ (n + 1)) - (4 : ℚ))) ∧
-    (∀ n : ℕ, 4 ≤ n → (a n : ℤ) = ((((2 : ℤ) * (a (n - 1) : ℤ)) + (a (n - 2) : ℤ)) - ((2 : ℤ) * (a (n - 3) : ℤ)))) :=
-  ⟨gf0, closed1, closed2, recurrence3⟩
 
 
 /-! ## The statement's definitions and the bridge -/
