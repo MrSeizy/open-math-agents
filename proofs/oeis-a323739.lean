@@ -36,13 +36,6 @@ lemma card_sqs_prod {G H : Type*} [Group G] [Group H] [Fintype G] [Fintype H]
       exact ⟨(x, y), by simp [hx, hy]⟩
   rw [this, card_product]
 
-lemma card_sqs_of_card_one (G : Type*) [Group G] [Fintype G] [DecidableEq G]
-    (h : Fintype.card G = 1) : (sqs G).card = 1 := by
-  apply le_antisymm
-  · calc (sqs G).card ≤ (univ : Finset G).card := card_image_le
-      _ = 1 := by rw [card_univ, h]
-  · exact card_pos.2 (Finset.image_nonempty.2 univ_nonempty)
-
 lemma two_mul_card_sqs_odd (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) :
     2 * (sqs (ZMod p)ˣ).card = p - 1 := by
   have hcard : Fintype.card (ZMod p)ˣ = p - 1 := ZMod.card_units p
@@ -82,17 +75,6 @@ lemma two_mul_card_sqs_odd (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) :
   rw [card_univ, hcard] at hsum
   rw [hsum, show image (fun g : (ZMod p)ˣ => g ^ 2) univ = sqs (ZMod p)ˣ from rfl,
     Finset.sum_congr rfl hfib, sum_const, smul_eq_mul, mul_comm]
-
-lemma card_sqs_two : (sqs (ZMod 2)ˣ).card = 1 :=
-  card_sqs_of_card_one _ (by rw [ZMod.card_units 2])
-
-lemma coprime_firstPrimesProd (k : ℕ) : Nat.Coprime (firstPrimesProd k) (Nat.nth Nat.Prime k) := by
-  unfold firstPrimesProd
-  apply Nat.Coprime.prod_left
-  intro i hi
-  have hik : i < k := mem_range.1 hi
-  exact (Nat.coprime_primes (Nat.prime_nth_prime i) (Nat.prime_nth_prime k)).2
-    (Nat.nth_strictMono Nat.infinite_setOfPred_prime hik).ne
 
 lemma Q_pos (k : ℕ) : 0 < firstPrimesProd k := by
   unfold firstPrimesProd
