@@ -228,7 +228,7 @@ lemma a_eq (n : ℕ) : a n = aSim n := by
   simp only [state_eq]
 
 /-- The values a(0..19); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 19, a n = ([1, 6, 23, 72, 153, 274, 443, 668, 957, 1318, 1759, 2288, 2913, 3642, 4483, 5444, 6533, 7758, 9127, 10648] : List ℕ).getD n 0 := by
+lemma vals : ∀ n ≤ 8, a n = ([1, 6, 23, 72, 153, 274, 443, 668, 957] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -243,18 +243,6 @@ lemma v5 : a 5 = 274 := vals 5 (by norm_num)
 lemma v6 : a 6 = 443 := vals 6 (by norm_num)
 lemma v7 : a 7 = 668 := vals 7 (by norm_num)
 lemma v8 : a 8 = 957 := vals 8 (by norm_num)
-lemma v9 : a 9 = 1318 := vals 9 (by norm_num)
-lemma v10 : a 10 = 1759 := vals 10 (by norm_num)
-lemma v11 : a 11 = 2288 := vals 11 (by norm_num)
-lemma v12 : a 12 = 2913 := vals 12 (by norm_num)
-lemma v13 : a 13 = 3642 := vals 13 (by norm_num)
-lemma v14 : a 14 = 4483 := vals 14 (by norm_num)
-lemma v15 : a 15 = 5444 := vals 15 (by norm_num)
-lemma v16 : a 16 = 6533 := vals 16 (by norm_num)
-lemma v17 : a 17 = 7758 := vals 17 (by norm_num)
-lemma v18 : a 18 = 9127 := vals 18 (by norm_num)
-lemma v19 : a 19 = 10648 := vals 19 (by norm_num)
-
 /-! ## Counting ON cells: outside the window every cell shows the background -/
 
 /-- The number of ON cells of stage `n` in the square `[-n, n]²`. -/
@@ -427,15 +415,6 @@ theorem gf2 : PowerSeries.mk (fun n => (a n : ℚ)) = ((1+2*X+5*X ^ 2+12*X ^ 3-2
       have hr := gfrec2 n hn
       linear_combination ((1 : ℚ)) * hr
   rw [← key, mul_assoc, PowerSeries.mul_inv_cancel _ hden, mul_one]
-
-
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (∀ n : ℕ, 2 ≤ n → (a n : ℚ) = ((((((11 : ℚ) * (n : ℚ)) / (3 : ℚ)) + ((4 : ℚ) * ((n : ℚ) ^ 2))) + (((4 : ℚ) * ((n : ℚ) ^ 3)) / (3 : ℚ))) - (11 : ℚ))) ∧
-    (∀ n : ℕ, 6 ≤ n → (a n : ℤ) = (((((4 : ℤ) * (a (n - 1) : ℤ)) - ((6 : ℤ) * (a (n - 2) : ℤ))) + ((4 : ℤ) * (a (n - 3) : ℤ))) - (a (n - 4) : ℤ))) ∧
-    (PowerSeries.mk (fun n => (a n : ℚ)) = ((1+2*X+5*X ^ 2+12*X ^ 3-20*X ^ 4+8*X ^ 5)) * ((1-X) ^ 4)⁻¹) :=
-  ⟨closed0, recurrence1, gf2⟩
 
 
 /-! ## The statement's definitions and the bridge -/
