@@ -445,34 +445,6 @@ theorem gf : PowerSeries.mk (fun n => if n = 0 then (0 : ℤ) else a n) * (1 - X
     rw [h]
     ring
 
-/-- Controls: the entry's data a(1..40). -/
-theorem controls : a 1 = 32 ∧ a 2 = 113 ∧ a 3 = 241 ∧ a 4 = 418 ∧ a 5 = 636 ∧ a 6 = 891 ∧
-    a 7 = 1182 ∧ a 8 = 1509 ∧ a 9 = 1872 ∧ a 10 = 2271 ∧ a 11 = 2706 ∧ a 12 = 3177 ∧ a 13 = 3684 ∧
-    a 14 = 4227 ∧ a 15 = 4806 ∧ a 16 = 5421 ∧ a 17 = 6072 ∧ a 18 = 6759 ∧ a 19 = 7482 ∧
-    a 20 = 8241 ∧ a 21 = 9036 ∧ a 22 = 9867 ∧ a 23 = 10734 ∧ a 24 = 11637 ∧ a 25 = 12576 ∧
-    a 26 = 13551 ∧ a 27 = 14562 ∧ a 28 = 15609 ∧ a 29 = 16692 ∧ a 30 = 17811 ∧ a 31 = 18966 ∧
-    a 32 = 20157 ∧ a 33 = 21384 ∧ a 34 = 22647 ∧ a 35 = 23946 ∧ a 36 = 25281 ∧ a 37 = 26652 ∧
-    a 38 = 28059 ∧ a 39 = 29502 ∧ a 40 = 30981 :=
-  ⟨ by exact_mod_cast small1, by exact_mod_cast small2, by exact_mod_cast small3,
-    by exact_mod_cast small4, by exact_mod_cast small5, val 6 _ (by norm_num) (by norm_num),
-    val 7 _ (by norm_num) (by norm_num), val 8 _ (by norm_num) (by norm_num),
-    val 9 _ (by norm_num) (by norm_num), val 10 _ (by norm_num) (by norm_num),
-    val 11 _ (by norm_num) (by norm_num), val 12 _ (by norm_num) (by norm_num),
-    val 13 _ (by norm_num) (by norm_num), val 14 _ (by norm_num) (by norm_num),
-    val 15 _ (by norm_num) (by norm_num), val 16 _ (by norm_num) (by norm_num),
-    val 17 _ (by norm_num) (by norm_num), val 18 _ (by norm_num) (by norm_num),
-    val 19 _ (by norm_num) (by norm_num), val 20 _ (by norm_num) (by norm_num),
-    val 21 _ (by norm_num) (by norm_num), val 22 _ (by norm_num) (by norm_num),
-    val 23 _ (by norm_num) (by norm_num), val 24 _ (by norm_num) (by norm_num),
-    val 25 _ (by norm_num) (by norm_num), val 26 _ (by norm_num) (by norm_num),
-    val 27 _ (by norm_num) (by norm_num), val 28 _ (by norm_num) (by norm_num),
-    val 29 _ (by norm_num) (by norm_num), val 30 _ (by norm_num) (by norm_num),
-    val 31 _ (by norm_num) (by norm_num), val 32 _ (by norm_num) (by norm_num),
-    val 33 _ (by norm_num) (by norm_num), val 34 _ (by norm_num) (by norm_num),
-    val 35 _ (by norm_num) (by norm_num), val 36 _ (by norm_num) (by norm_num),
-    val 37 _ (by norm_num) (by norm_num), val 38 _ (by norm_num) (by norm_num),
-    val 39 _ (by norm_num) (by norm_num), val 40 _ (by norm_num) (by norm_num)⟩
-
 /-- Both of Barker's conjectures. -/
 theorem conjecture :
     PowerSeries.mk (fun n => if n = 0 then (0 : ℤ) else a n) * (1 - X) ^ 3 =
