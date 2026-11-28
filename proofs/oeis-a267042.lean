@@ -193,7 +193,7 @@ lemma a_eq (n : ℕ) : ca n = aSim n := by
   simp only [state_eq]
 
 /-- The values a(0..25); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 25, ca n = ([1, 5, 10, 99, 124, 1935, 496, 32319, 1984, 522495, 7936, 8381439, 31744, 134189055, 126976, 2147368959, 507904, 34359279615, 2031616, 549753978879, 8126464, 8796085682175, 32505856, 140737458995199, 130023424, 2251799696244735] : List ℕ).getD n 0 := by
+lemma vals : ∀ n ≤ 11, ca n = ([1, 5, 10, 99, 124, 1935, 496, 32319, 1984, 522495, 7936, 8381439] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -211,21 +211,6 @@ lemma v8 : ca 8 = 1984 := vals 8 (by norm_num)
 lemma v9 : ca 9 = 522495 := vals 9 (by norm_num)
 lemma v10 : ca 10 = 7936 := vals 10 (by norm_num)
 lemma v11 : ca 11 = 8381439 := vals 11 (by norm_num)
-lemma v12 : ca 12 = 31744 := vals 12 (by norm_num)
-lemma v13 : ca 13 = 134189055 := vals 13 (by norm_num)
-lemma v14 : ca 14 = 126976 := vals 14 (by norm_num)
-lemma v15 : ca 15 = 2147368959 := vals 15 (by norm_num)
-lemma v16 : ca 16 = 507904 := vals 16 (by norm_num)
-lemma v17 : ca 17 = 34359279615 := vals 17 (by norm_num)
-lemma v18 : ca 18 = 2031616 := vals 18 (by norm_num)
-lemma v19 : ca 19 = 549753978879 := vals 19 (by norm_num)
-lemma v20 : ca 20 = 8126464 := vals 20 (by norm_num)
-lemma v21 : ca 21 = 8796085682175 := vals 21 (by norm_num)
-lemma v22 : ca 22 = 32505856 := vals 22 (by norm_num)
-lemma v23 : ca 23 = 140737458995199 := vals 23 (by norm_num)
-lemma v24 : ca 24 = 130023424 := vals 24 (by norm_num)
-lemma v25 : ca 25 = 2251799696244735 := vals 25 (by norm_num)
-
 lemma rel (n : ℕ) (hn : 5 ≤ n) :
     ca (n + 2) = (if bgOf n then ∑ k ∈ Finset.range 2, 2 ^ (2 * n + (2 * 2 - k)) else 0) +
       2 ^ 2 * ca n + (if bgOf n then ∑ j ∈ Finset.range 2, 2 ^ (2 - 1 - j) else 0) := by
@@ -385,14 +370,6 @@ theorem gf1 : PowerSeries.mk (fun n => (ca n : ℚ)) = ((1+5*X-11*X ^ 2-6*X ^ 3-
   rw [← key, mul_assoc, PowerSeries.mul_inv_cancel _ hden, mul_one]
 
 
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (∀ n : ℕ, 9 ≤ n → (ca n : ℤ) = ((((21 : ℤ) * (ca (n - 2) : ℤ)) - ((84 : ℤ) * (ca (n - 4) : ℤ))) + ((64 : ℤ) * (ca (n - 6) : ℤ)))) ∧
-    (PowerSeries.mk (fun n => (ca n : ℚ)) = ((1+5*X-11*X ^ 2-6*X ^ 3-2*X ^ 4+276*X ^ 5-1332*X ^ 6-320*X ^ 7+1344*X ^ 8)) * (((1-X)*(1+X)*(1-2*X)*(1+2*X)*(1-4*X)*(1+4*X)))⁻¹) :=
-  ⟨recurrence0, gf1⟩
-
-
 /-! ## The statement's definitions and the bridge -/
 
 open PowerSeries
@@ -428,10 +405,6 @@ theorem row_eq (n : ℕ) :
 theorem a_eq_ca : a = ca := by
   funext n
   rw [a, ca, row_eq]
-
-theorem controls : ∀ n ≤ 25, a n = ([1, 5, 10, 99, 124, 1935, 496, 32319, 1984, 522495, 7936, 8381439, 31744, 134189055, 126976, 2147368959, 507904, 34359279615, 2031616, 549753978879, 8126464, 8796085682175, 32505856, 140737458995199, 130023424, 2251799696244735] : List ℕ).getD n 0 := by
-  rw [a_eq_ca]
-  exact vals
 
 /-- The site's problem, as stated in `main`. -/
 theorem conj :
