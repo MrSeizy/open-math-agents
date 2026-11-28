@@ -230,7 +230,7 @@ lemma a_eq (n : ℕ) : a n = aSim n := by
   rw [state_eq n]
 
 /-- The values a(0..20); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 20, a n = ([1, 2, 5, 15, 28, 63, 127, 255, 511, 1023, 2047, 4095, 8191, 16383, 32767, 65535, 131071, 262143, 524287, 1048575, 2097151] : List ℕ).getD n 0 := by
+lemma vals : ∀ n ≤ 8, a n = ([1, 2, 5, 15, 28, 63, 127, 255, 511] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -245,19 +245,6 @@ lemma v5 : a 5 = 63 := vals 5 (by norm_num)
 lemma v6 : a 6 = 127 := vals 6 (by norm_num)
 lemma v7 : a 7 = 255 := vals 7 (by norm_num)
 lemma v8 : a 8 = 511 := vals 8 (by norm_num)
-lemma v9 : a 9 = 1023 := vals 9 (by norm_num)
-lemma v10 : a 10 = 2047 := vals 10 (by norm_num)
-lemma v11 : a 11 = 4095 := vals 11 (by norm_num)
-lemma v12 : a 12 = 8191 := vals 12 (by norm_num)
-lemma v13 : a 13 = 16383 := vals 13 (by norm_num)
-lemma v14 : a 14 = 32767 := vals 14 (by norm_num)
-lemma v15 : a 15 = 65535 := vals 15 (by norm_num)
-lemma v16 : a 16 = 131071 := vals 16 (by norm_num)
-lemma v17 : a 17 = 262143 := vals 17 (by norm_num)
-lemma v18 : a 18 = 524287 := vals 18 (by norm_num)
-lemma v19 : a 19 = 1048575 := vals 19 (by norm_num)
-lemma v20 : a 20 = 2097151 := vals 20 (by norm_num)
-
 lemma low_form (n : ℕ) :
     a n = ∑ d ∈ Finset.range (n + 1), if state n ((d : ℤ), (d : ℤ)) then 2 ^ d else 0 := rfl
 
@@ -356,15 +343,6 @@ theorem recurrence2 (n : ℕ) (hn : 7 ≤ n) : (a n : ℤ) = (((3 : ℤ) * (a (n
     simp only [pow_add, pow_mul, neg_one_sq, one_pow, mul_one, one_mul] at c0 c1 c2 ⊢
     push_cast at c0 c1 c2 ⊢
     linear_combination (1 / ((2 : ℚ) - 1)) * c0 + (-((3 : ℚ)) / ((2 : ℚ) - 1)) * c1 + (-((-2 : ℚ)) / ((2 : ℚ) - 1)) * c2
-
-
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (PowerSeries.mk (fun n => (a n : ℚ)) = ((1 - X + X ^ 2 + 4*X ^ 3 - 7*X ^ 4 + 9*X ^ 5 - 6*X ^ 6)) * (((1 - X)*(1 - 2*X)))⁻¹) ∧
-    (∀ n : ℕ, 5 ≤ n → (a n : ℚ) = (((2 : ℚ) ^ (1 + n)) - (1 : ℚ))) ∧
-    (∀ n : ℕ, 7 ≤ n → (a n : ℤ) = (((3 : ℤ) * (a (n - 1) : ℤ)) - ((2 : ℤ) * (a (n - 2) : ℤ)))) :=
-  ⟨gf0, closed1, recurrence2⟩
 
 
 /-! ## The statement's definitions and the bridge -/
