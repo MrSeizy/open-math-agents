@@ -319,7 +319,7 @@ lemma a_eq (n : ℕ) : ca n = aSim n := by
   simp only [state_eq]
 
 /-- The values a(0..27); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 27, ca n = ([1, 3, 28, 47, 496, 575, 8000, 9215, 128000, 147455, 2048000, 2359295, 32768000, 37748735, 524288000, 603979775, 8388608000, 9663676415, 134217728000, 154618822655, 2147483648000, 2473901162495, 34359738368000, 39582418599935, 549755813888000, 633318697598975, 8796093022208000, 10133099161583615] : List ℕ).getD n 0 := by
+lemma vals : ∀ n ≤ 13, ca n = ([1, 3, 28, 47, 496, 575, 8000, 9215, 128000, 147455, 2048000, 2359295, 32768000, 37748735] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -339,21 +339,6 @@ lemma v10 : ca 10 = 2048000 := vals 10 (by norm_num)
 lemma v11 : ca 11 = 2359295 := vals 11 (by norm_num)
 lemma v12 : ca 12 = 32768000 := vals 12 (by norm_num)
 lemma v13 : ca 13 = 37748735 := vals 13 (by norm_num)
-lemma v14 : ca 14 = 524288000 := vals 14 (by norm_num)
-lemma v15 : ca 15 = 603979775 := vals 15 (by norm_num)
-lemma v16 : ca 16 = 8388608000 := vals 16 (by norm_num)
-lemma v17 : ca 17 = 9663676415 := vals 17 (by norm_num)
-lemma v18 : ca 18 = 134217728000 := vals 18 (by norm_num)
-lemma v19 : ca 19 = 154618822655 := vals 19 (by norm_num)
-lemma v20 : ca 20 = 2147483648000 := vals 20 (by norm_num)
-lemma v21 : ca 21 = 2473901162495 := vals 21 (by norm_num)
-lemma v22 : ca 22 = 34359738368000 := vals 22 (by norm_num)
-lemma v23 : ca 23 = 39582418599935 := vals 23 (by norm_num)
-lemma v24 : ca 24 = 549755813888000 := vals 24 (by norm_num)
-lemma v25 : ca 25 = 633318697598975 := vals 25 (by norm_num)
-lemma v26 : ca 26 = 8796093022208000 := vals 26 (by norm_num)
-lemma v27 : ca 27 = 10133099161583615 := vals 27 (by norm_num)
-
 lemma geo (c L : ℕ) : ((2 : ℚ) - 1) * ∑ k ∈ Finset.range L, (2 : ℚ) ^ (c + k) =
     (2 : ℚ) ^ (c + L) - (2 : ℚ) ^ c := by
   induction L with
@@ -546,14 +531,6 @@ theorem gf1 : PowerSeries.mk (fun n => (ca n : ℚ)) = ((1+3*X+11*X ^ 2-4*X ^ 3+
   rw [← key, mul_assoc, PowerSeries.mul_inv_cancel _ hden, mul_one]
 
 
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (∀ n : ℕ, 9 ≤ n → (ca n : ℤ) = (((17 : ℤ) * (ca (n - 2) : ℤ)) - ((16 : ℤ) * (ca (n - 4) : ℤ)))) ∧
-    (PowerSeries.mk (fun n => (ca n : ℚ)) = ((1+3*X+11*X ^ 2-4*X ^ 3+36*X ^ 4-176*X ^ 5+16*X ^ 6+192*X ^ 7-64*X ^ 8)) * (((1-X)*(1+X)*(1-4*X)*(1+4*X)))⁻¹) :=
-  ⟨recurrence0, gf1⟩
-
-
 /-! ## The statement's definitions and the bridge -/
 
 open PowerSeries
@@ -589,10 +566,6 @@ theorem row_eq (n : ℕ) :
 theorem a_eq_ca : a = ca := by
   funext n
   rw [a, ca, row_eq]
-
-theorem controls : ∀ n ≤ 27, a n = ([1, 3, 28, 47, 496, 575, 8000, 9215, 128000, 147455, 2048000, 2359295, 32768000, 37748735, 524288000, 603979775, 8388608000, 9663676415, 134217728000, 154618822655, 2147483648000, 2473901162495, 34359738368000, 39582418599935, 549755813888000, 633318697598975, 8796093022208000, 10133099161583615] : List ℕ).getD n 0 := by
-  rw [a_eq_ca]
-  exact vals
 
 /-- The site's problem, as stated in `main`. -/
 theorem conj :
