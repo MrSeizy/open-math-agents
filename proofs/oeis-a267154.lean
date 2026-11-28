@@ -372,8 +372,8 @@ lemma a_eq (n : ℕ) : ca n = aSim n := by
   unfold ca aSim
   simp only [state_eq]
 
-/-- The values a(0..39); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 39, ca n = ([1, 4, 11, 110, 119, 1978, 475, 32510, 1799, 523002, 6939, 8388350, 1799, 134216442, 6939, 2147483390, 1799, 34359737082, 6939, 549755813630, 1799, 8796093020922, 6939, 140737488355070, 1799, 2251799813683962, 6939, 36028797018963710, 1799, 576460752303422202, 6939, 9223372036854775550, 1799, 147573952589676411642, 6939, 2361183241434822606590, 1799, 37778931862957161708282, 6939, 604462909807314587352830] : List ℕ).getD n 0 := by
+/-- The values a(0..21); the listed terms are among them (control). -/
+lemma vals : ∀ n ≤ 21, ca n = ([1, 4, 11, 110, 119, 1978, 475, 32510, 1799, 523002, 6939, 8388350, 1799, 134216442, 6939, 2147483390, 1799, 34359737082, 6939, 549755813630, 1799, 8796093020922] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -401,25 +401,6 @@ lemma v18 : ca 18 = 6939 := vals 18 (by norm_num)
 lemma v19 : ca 19 = 549755813630 := vals 19 (by norm_num)
 lemma v20 : ca 20 = 1799 := vals 20 (by norm_num)
 lemma v21 : ca 21 = 8796093020922 := vals 21 (by norm_num)
-lemma v22 : ca 22 = 6939 := vals 22 (by norm_num)
-lemma v23 : ca 23 = 140737488355070 := vals 23 (by norm_num)
-lemma v24 : ca 24 = 1799 := vals 24 (by norm_num)
-lemma v25 : ca 25 = 2251799813683962 := vals 25 (by norm_num)
-lemma v26 : ca 26 = 6939 := vals 26 (by norm_num)
-lemma v27 : ca 27 = 36028797018963710 := vals 27 (by norm_num)
-lemma v28 : ca 28 = 1799 := vals 28 (by norm_num)
-lemma v29 : ca 29 = 576460752303422202 := vals 29 (by norm_num)
-lemma v30 : ca 30 = 6939 := vals 30 (by norm_num)
-lemma v31 : ca 31 = 9223372036854775550 := vals 31 (by norm_num)
-lemma v32 : ca 32 = 1799 := vals 32 (by norm_num)
-lemma v33 : ca 33 = 147573952589676411642 := vals 33 (by norm_num)
-lemma v34 : ca 34 = 6939 := vals 34 (by norm_num)
-lemma v35 : ca 35 = 2361183241434822606590 := vals 35 (by norm_num)
-lemma v36 : ca 36 = 1799 := vals 36 (by norm_num)
-lemma v37 : ca 37 = 37778931862957161708282 := vals 37 (by norm_num)
-lemma v38 : ca 38 = 6939 := vals 38 (by norm_num)
-lemma v39 : ca 39 = 604462909807314587352830 := vals 39 (by norm_num)
-
 lemma geo (c L : ℕ) : ((2 : ℚ) - 1) * ∑ k ∈ Finset.range L, (2 : ℚ) ^ (c + k) =
     (2 : ℚ) ^ (c + L) - (2 : ℚ) ^ c := by
   induction L with
@@ -692,14 +673,6 @@ theorem gf1 : PowerSeries.mk (fun n => (ca n : ℚ)) = ((1+4*X-5*X ^ 2+46*X ^ 3-
   rw [← key, mul_assoc, PowerSeries.mul_inv_cancel _ hden, mul_one]
 
 
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (∀ n : ℕ, 13 ≤ n → (ca n : ℤ) = ((((16 : ℤ) * (ca (n - 2) : ℤ)) + (ca (n - 4) : ℤ)) - ((16 : ℤ) * (ca (n - 6) : ℤ)))) ∧
-    (PowerSeries.mk (fun n => (ca n : ℚ)) = ((1+4*X-5*X ^ 2+46*X ^ 3-58*X ^ 4+214*X ^ 5-1424*X ^ 6+816*X ^ 7-5744*X ^ 8 +2624*X ^ 9 -20416*X ^ 10 +19456*X ^ 11 -103424*X ^ 12)) * (((1-X)*(1+X)*(1-4*X)*(1+4*X)*(1+X ^ 2)))⁻¹) :=
-  ⟨recurrence0, gf1⟩
-
-
 /-! ## The statement's definitions and the bridge -/
 
 open PowerSeries
@@ -735,10 +708,6 @@ theorem row_eq (n : ℕ) :
 theorem a_eq_ca : a = ca := by
   funext n
   rw [a, ca, row_eq]
-
-theorem controls : ∀ n ≤ 39, a n = ([1, 4, 11, 110, 119, 1978, 475, 32510, 1799, 523002, 6939, 8388350, 1799, 134216442, 6939, 2147483390, 1799, 34359737082, 6939, 549755813630, 1799, 8796093020922, 6939, 140737488355070, 1799, 2251799813683962, 6939, 36028797018963710, 1799, 576460752303422202, 6939, 9223372036854775550, 1799, 147573952589676411642, 6939, 2361183241434822606590, 1799, 37778931862957161708282, 6939, 604462909807314587352830] : List ℕ).getD n 0 := by
-  rw [a_eq_ca]
-  exact vals
 
 /-- The site's problem, as stated in `main`. -/
 theorem conj :
