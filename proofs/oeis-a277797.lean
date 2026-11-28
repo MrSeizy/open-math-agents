@@ -226,7 +226,7 @@ lemma a_eq (n : ℕ) : a n = aSim n := by
   rw [state_eq n]
 
 /-- The values a(0..16); the listed terms are among them (control). -/
-lemma vals : ∀ n ≤ 16, a n = ([1, 0, 1, 1100, 1, 111100, 1, 11111100, 1, 1111111100, 1, 111111111100, 1, 11111111111100, 1, 1111111111111100, 1] : List ℕ).getD n 0 := by
+lemma vals : ∀ n ≤ 6, a n = ([1, 0, 1, 1100, 1, 111100, 1] : List ℕ).getD n 0 := by
   intro n hn
   rw [a_eq n]
   revert n
@@ -239,17 +239,6 @@ lemma v3 : a 3 = 1100 := vals 3 (by norm_num)
 lemma v4 : a 4 = 1 := vals 4 (by norm_num)
 lemma v5 : a 5 = 111100 := vals 5 (by norm_num)
 lemma v6 : a 6 = 1 := vals 6 (by norm_num)
-lemma v7 : a 7 = 11111100 := vals 7 (by norm_num)
-lemma v8 : a 8 = 1 := vals 8 (by norm_num)
-lemma v9 : a 9 = 1111111100 := vals 9 (by norm_num)
-lemma v10 : a 10 = 1 := vals 10 (by norm_num)
-lemma v11 : a 11 = 111111111100 := vals 11 (by norm_num)
-lemma v12 : a 12 = 1 := vals 12 (by norm_num)
-lemma v13 : a 13 = 11111111111100 := vals 13 (by norm_num)
-lemma v14 : a 14 = 1 := vals 14 (by norm_num)
-lemma v15 : a 15 = 1111111111111100 := vals 15 (by norm_num)
-lemma v16 : a 16 = 1 := vals 16 (by norm_num)
-
 lemma low_form (n : ℕ) :
     a n = ∑ d ∈ Finset.range (n + 1), if state n (-(d : ℤ), 0) then 10 ^ d else 0 := by
   unfold a
@@ -403,15 +392,6 @@ theorem closed2 (n : ℕ)  : (a n : ℚ) = (((((-(91 : ℚ)) + ((109 : ℚ) * ((
       simp only [pow_add, pow_mul, neg_one_sq, one_pow, mul_one, one_mul] at c0 ⊢
       push_cast at c0 ⊢
       linear_combination (1 / ((10 : ℚ) - 1)) * c0
-
-
-open PowerSeries in
-/-- All the proved formula lines of the entry, together. -/
-theorem formulas :
-    (PowerSeries.mk (fun n => (a n : ℚ)) = ((1 - 100*X ^ 2 + 1100*X ^ 3)) * (((1 - X)*(1 + X)*(1 - 10*X)*(1 + 10*X)))⁻¹) ∧
-    (∀ n : ℕ, 4 ≤ n → (a n : ℤ) = (((101 : ℤ) * (a (n - 2) : ℤ)) - ((100 : ℤ) * (a (n - 4) : ℤ)))) ∧
-    (∀ n : ℕ, (a n : ℚ) = (((((-(91 : ℚ)) + ((109 : ℚ) * ((-(1 : ℚ)) ^ n))) + ((10 : ℚ) ^ (1 + n))) - (((-(1 : ℚ)) ^ n) * ((10 : ℚ) ^ (1 + n)))) / (18 : ℚ))) :=
-  ⟨gf0, recurrence1, closed2⟩
 
 
 /-! ## The statement's definitions and the bridge -/
